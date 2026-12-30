@@ -1,6 +1,8 @@
-# Skandaholidays
+# Desert Rose Passengers Transport LLC
 
-Travel business website for Skandaholidays, with WhatsApp enquiries for Kerala and Karnataka destinations and vehicle options.
+Dubai passenger transport website with WhatsApp enquiries. The company details and enquiry categories are in `src/data/site.js`.
+
+The Careers page prepares an applicant's details for WhatsApp. The selected CV stays on the applicant's device; they attach it in WhatsApp before sending. On supported devices, the page also offers a file share option.
 
 ## Local development
 
@@ -8,10 +10,12 @@ Travel business website for Skandaholidays, with WhatsApp enquiries for Kerala a
 npm.cmd run dev
 ```
 
-Update `business.whatsappNumbers` in `src/data/site.js` with the business numbers in international format before publishing. Destination and vehicle enquiry messages include the selected item.
+## Build
 
-## Search visibility
+```powershell
+npm.cmd run build
+```
 
-`npm run build` creates HTML for the home page, the destinations index, and each destination detail page. It also creates `dist/sitemap.xml`; `public/robots.txt` points crawlers to it. Page titles, descriptions, canonical URLs, social previews, and structured data are defined in `src/data/seo.js`.
+Set `VITE_SITE_ORIGIN` to the final website origin before generating canonical URLs and a sitemap. No domain has been supplied yet. The Google Maps button searches for the supplied office address; replace `business.mapUrl` with an exact business pin if available. Social profile links are omitted until verified URLs are provided.
 
-The canonical domain is `https://www.skandaholidays.net`. If the domain changes, update it in `src/data/seo.js` and `public/robots.txt`. After deploying, submit `https://www.skandaholidays.net/sitemap.xml` to the site's Search Console property.
+The transport photos are illustrative images. Enquiry categories and group-size cards do not assert a specific vehicle fleet or guaranteed availability.

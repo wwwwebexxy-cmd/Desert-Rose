@@ -8,17 +8,18 @@ import WhatsAppLink from './WhatsAppLink.jsx'
 const navigation = [
   { href: '/', label: 'Home' },
   { href: '/#about', label: 'About' },
-  { href: '/destinations/', label: 'Destinations' },
-  { href: '/#fleet', label: 'Vehicles' },
+  { href: '/destinations/', label: 'Transport options' },
+  { href: '/#fleet', label: 'Group travel' },
+  { href: '/careers/', label: 'Careers' },
   { href: '/#contact', label: 'Contact' },
 ]
 
 function Brand({ footer = false }) {
-  const logo = '/images/skanda-holidays-logo.png'
+  const logo = '/images/desert-rose-logo-transparent.png'
 
   return (
-    <Link className={footer ? 'brand brand-footer' : 'brand'} to="/" aria-label="Skandaholidays home">
-      <img src={logo} alt="Skandaholidays logo" />
+    <Link className={footer ? 'brand brand-footer' : 'brand'} to="/" aria-label="Desert Rose Transport home">
+      <img src={logo} alt="Desert Rose Transport logo" />
     </Link>
   )
 }
@@ -55,13 +56,13 @@ export default function Layout() {
             ))}
             <WhatsAppLink
               className="button button-primary mobile-nav-whatsapp"
-              message="Hello Skandaholidays, I would like to make a travel enquiry."
+              message="Hello Desert Rose Transport, I would like to make a passenger transport enquiry."
             />
           </nav>
           <div className="nav-actions">
             <WhatsAppLink
               className="button button-primary nav-whatsapp"
-              message="Hello Skandaholidays, I would like to make a travel enquiry."
+              message="Hello Desert Rose Transport, I would like to make a passenger transport enquiry."
             >
               Enquire on WhatsApp
             </WhatsAppLink>
@@ -90,19 +91,10 @@ export default function Layout() {
             <p>{business.tagline}</p>
             <WhatsAppLink
               className="footer-enquire"
-              message="Hello Skandaholidays, I would like to make a travel enquiry."
+              message="Hello Desert Rose Transport, I would like to make a passenger transport enquiry."
             >
               Start a conversation
             </WhatsAppLink>
-            <section className="footer-affiliations" aria-labelledby="footer-affiliations-heading">
-              <h2 id="footer-affiliations-heading">Associated With</h2>
-              <div className="footer-affiliation-list">
-                <div className="footer-affiliation footer-affiliation-amritham">
-                  <img src="/images/amritham-logo.png" alt="Amritham" loading="lazy" />
-                  <span>Amritham Group of Companies</span>
-                </div>
-              </div>
-            </section>
           </div>
           <div className="footer-links-group">
             <h2>Explore</h2>
@@ -111,9 +103,14 @@ export default function Layout() {
             ))}
           </div>
           <div className="footer-contact">
-            <h2>Find us in Payyanur</h2>
+            <h2>Find us in Dubai</h2>
             <p><MapPin size={18} aria-hidden="true" />{business.address}</p>
-            <WhatsAppLink message="Hello Skandaholidays, I would like to ask about your travel services.">
+            <a href={business.mapUrl} target="_blank" rel="noreferrer noopener">View on Google Maps</a>
+            <a href={`tel:${business.mobile}`}>+971 50 920 0722</a>
+            <a href={`tel:${business.landline}`}>+971 4 358 4116</a>
+            <a href={`mailto:${business.emails[0]}`}>{business.emails[0]}</a>
+            <a href={`mailto:${business.emails[1]}`}>{business.emails[1]}</a>
+            <WhatsAppLink message="Hello Desert Rose Transport, I would like to ask about passenger transport.">
               WhatsApp enquiry
             </WhatsAppLink>
           </div>
@@ -128,8 +125,8 @@ export default function Layout() {
       <WhatsAppLink
         className="floating-whatsapp"
         children=""
-        ariaLabel="Open WhatsApp enquiry options"
-        message="Hello Skandaholidays, I would like to make a travel enquiry."
+        ariaLabel="Open WhatsApp enquiry"
+        message="Hello Desert Rose Transport, I would like to make a passenger transport enquiry."
       />
       <button
         className="floating-back-top"

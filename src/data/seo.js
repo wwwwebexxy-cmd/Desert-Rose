@@ -1,25 +1,34 @@
 import { business, destinations } from './site.js'
 
-export const siteOrigin = 'https://www.skandaholidays.net'
+// Set VITE_SITE_ORIGIN for prerendering when the final domain is known.
+const configuredOrigin = import.meta.env?.VITE_SITE_ORIGIN
+  || (typeof process !== 'undefined' ? process.env.VITE_SITE_ORIGIN : '')
+export const siteOrigin = (configuredOrigin || (typeof window !== 'undefined' ? window.location.origin : '')).replace(/\/$/, '')
 
 export const seoPages = [
   {
     path: '/',
-    title: 'Skandaholidays | Kerala & Karnataka Travel from Payyanur',
-    description: 'Plan private Kerala and Karnataka journeys with Skandaholidays in Payyanur. Explore destinations, corporate travel and vehicles, then enquire on WhatsApp.',
-    image: '/images/skandha-hero.webp',
+    title: 'Desert Rose Passengers Transport LLC | Dubai',
+    description: 'Desert Rose Passengers Transport LLC has been based in Dubai since 2006. Contact us about group, staff and passenger transport.',
+    image: '/images/desert-rose-coach.webp',
   },
   {
     path: '/destinations/',
-    title: 'Kerala & Karnataka Destinations | Skandaholidays',
-    description: 'Explore 12 destinations in Kerala and Karnataka, from Munnar and Alleppey to Coorg and Hampi. Ask Skandaholidays about a journey that suits you.',
-    image: '/images/destinations/munnar.webp',
+    title: 'Transport Options | Desert Rose Transport Dubai',
+    description: 'Ask Desert Rose Transport about passenger journeys, group travel, staff transport and transfers in Dubai.',
+    image: '/images/desert-rose-options-hero.webp',
+  },
+  {
+    path: '/careers/',
+    title: 'Careers | Desert Rose Passengers Transport LLC',
+    description: 'Interested in working with Desert Rose Passengers Transport LLC in Dubai? Send your details and CV through WhatsApp.',
+    image: '/images/desert-rose-careers-hero.webp',
   },
   ...destinations.map(destination => ({
     path: `/destinations/${destination.id}/`,
-    title: `${destination.name}, ${destination.state} Travel Guide | Skandaholidays`,
-    description: `${destination.description} Explore ${destination.name} highlights and enquire with Skandaholidays about a private journey.`,
-    image: destination.image,
+    title: `${destination.name} Enquiry | Desert Rose Transport`,
+    description: `${destination.description} Contact Desert Rose Passengers Transport LLC in Dubai with your trip details.`,
+    image: destination.detailImage,
     destination,
   })),
 ]
@@ -39,72 +48,54 @@ export function pageUrl(page) {
 
 export function pageStructuredData(page) {
   const url = pageUrl(page)
+  const businessId = `${siteOrigin}/#business`
   const graph = [
     {
-      '@type': 'TravelAgency',
-      '@id': `${siteOrigin}/#business`,
+      '@type': 'LocalBusiness', '@id': businessId,
       name: business.name,
-      url: `${siteOrigin}/`,
-      logo: `${siteOrigin}/images/skanda-holidays-logo.png`,
-      description: 'Travel planning, corporate travel and private transportation based in Payyanur, Kerala.',
-      telephone: business.whatsappNumbers.india.replace(/\s/g, ''),
+      ...(siteOrigin ? { url: `${siteOrigin}/` } : {}),
+      logo: `${siteOrigin}/images/desert-rose-logo-transparent.png`,
+      description: 'Passenger transport company based in Dubai, established in 2006.',
+      foundingDate: String(business.established),
+      telephone: business.mobile,
+      email: business.emails[0],
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'Surabhi Nagar',
-        addressLocality: 'Payyanur',
-        addressRegion: 'Kerala',
-        addressCountry: 'IN',
+        streetAddress: 'Jasem Mohammed Darwish Building, Office 407, Al Qusais Industrial Area 4',
+        addressLocality: 'Dubai', addressCountry: 'AE',
       },
-      areaServed: [
-        { '@type': 'AdministrativeArea', name: 'Kerala' },
-        { '@type': 'AdministrativeArea', name: 'Karnataka' },
-      ],
+      areaServed: { '@type': 'City', name: 'Dubai' },
     },
     {
-      '@type': 'WebSite',
-      '@id': `${siteOrigin}/#website`,
-      name: business.name,
-      url: `${siteOrigin}/`,
-      publisher: { '@id': `${siteOrigin}/#business` },
-    },
-    {
-      '@type': 'WebPage',
-      '@id': `${url}#webpage`,
-      url,
-      name: page.title,
-      description: page.description,
-      isPartOf: { '@id': `${siteOrigin}/#website` },
+      '@type': 'WebPage', '@id': `${url}#webpage`, url,
+      name: page.title, description: page.description,
       primaryImageOfPage: { '@type': 'ImageObject', url: `${siteOrigin}${page.image}` },
-      ...(page.destination ? { about: { '@id': `${url}#place` } } : {}),
+      ...(page.destination ? { about: { '@id': `${url}#service` } } : {}),
     },
   ]
 
   if (page.path !== '/') {
-    const items = [
-      { name: 'Home', path: '/' },
-      { name: 'Destinations', path: '/destinations/' },
-    ]
-    if (page.destination) items.push({ name: page.destination.name, path: page.path })
+    const items = [{ name: 'Home', path: '/' }]
+    if (page.path === '/careers/') items.push({ name: 'Careers', path: page.path })
+    else {
+      items.push({ name: 'Transport options', path: '/destinations/' })
+      if (page.destination) items.push({ name: page.destination.name, path: page.path })
+    }
     graph.push({
-      '@type': 'BreadcrumbList',
-      '@id': `${url}#breadcrumbs`,
+      '@type': 'BreadcrumbList', '@id': `${url}#breadcrumbs`,
       itemListElement: items.map((item, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        name: item.name,
-        item: `${siteOrigin}${item.path}`,
+        '@type': 'ListItem', position: index + 1,
+        name: item.name, item: `${siteOrigin}${item.path}`,
       })),
     })
   }
 
   if (page.destination) {
     graph.push({
-      '@type': 'TouristDestination',
-      '@id': `${url}#place`,
+      '@type': 'Service', '@id': `${url}#service`,
       name: page.destination.name,
       description: page.destination.overview,
-      image: `${siteOrigin}${page.destination.image}`,
-      containedInPlace: { '@type': 'AdministrativeArea', name: page.destination.state },
+      provider: { '@id': businessId },
     })
   }
 

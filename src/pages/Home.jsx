@@ -10,58 +10,48 @@ import {
 } from 'lucide-react'
 import { business, destinations, vehicles } from '../data/site.js'
 import WhatsAppLink from '../components/WhatsAppLink.jsx'
-import WhatsAppIcon from '../components/WhatsAppIcon.jsx'
 
 const heroSlides = [
   {
-    id: 'munnar',
-    image: destinations.find(destination => destination.id === 'munnar').image,
-    alt: destinations.find(destination => destination.id === 'munnar').alt,
-    eyebrow: 'KERALA HIGHLANDS · INDIA',
-    title: 'Redefining journeys.',
-    emphasis: 'Elevating experiences.',
-    description: 'A scenic way to explore Kerala tea country, forested highlands and quiet hill roads.',
-    place: 'Munnar',
-    region: 'Kerala, India',
+    id: 'coach', image: '/images/desert-rose-coach.webp',
+    alt: 'White passenger coach on a Dubai road',
+    eyebrow: 'DUBAI · UAE', title: 'Travel together.',
+    emphasis: 'Arrive with ease.',
+    description: 'Passenger transport enquiries for groups, teams and planned journeys.',
+    place: 'Dubai', region: 'United Arab Emirates',
   },
   {
-    id: 'alleppey',
-    image: destinations.find(destination => destination.id === 'alleppey').image,
-    alt: destinations.find(destination => destination.id === 'alleppey').alt,
-    eyebrow: 'BACKWATERS · KERALA',
-    title: 'Let the backwaters',
-    emphasis: 'set your pace.',
-    description: 'Take in Kerala’s famous canals, houseboats and waterfront villages at an unhurried pace.',
-    place: 'Alleppey',
-    region: 'Kerala, India',
+    id: 'shuttle', image: '/images/desert-rose-shuttle.webp',
+    alt: 'White passenger shuttles outside a Dubai building',
+    eyebrow: 'SINCE 2006 · DUBAI', title: 'A journey for',
+    emphasis: 'every group.',
+    description: 'Tell us your route, travel date and passenger count.',
+    place: 'Al Qusais', region: 'Dubai, UAE',
   },
   {
-    id: 'hampi',
-    image: destinations.find(destination => destination.id === 'hampi').image,
-    alt: destinations.find(destination => destination.id === 'hampi').alt,
-    eyebrow: 'HERITAGE · KARNATAKA',
-    title: 'Travel through history.',
-    emphasis: 'Stay for the feeling.',
-    description: 'Discover Karnataka’s monumental temples, ancient streets and dramatic granite landscapes.',
-    place: 'Hampi',
-    region: 'Karnataka, India',
+    id: 'road', image: '/images/desert-rose-road.webp',
+    alt: 'White passenger coach on a UAE highway',
+    eyebrow: 'PASSENGER TRANSPORT · UAE', title: 'Your route.',
+    emphasis: 'Our conversation.',
+    description: 'Ask about transport for a group, event or regular journey.',
+    place: 'Dubai', region: 'United Arab Emirates',
   },
 ]
 
 function DestinationCard({ destination, index }) {
-  const message = 'Hello Skandaholidays, I would like to enquire about a trip to ' + destination.name + ', ' + destination.state + '. Please share itinerary and transportation options.'
+  const message = `Hello Desert Rose Transport, I would like to enquire about ${destination.name.toLowerCase()}. My route and travel date are: `
   return (
     <article className="destination-card">
-      <Link to={'/destinations/' + destination.id + '/'} className="destination-card-details" aria-label={'View ' + destination.name + ' destination details'}>
+      <Link to={'/destinations/' + destination.id + '/'} className="destination-card-details" aria-label={'View ' + destination.name + ' details'}>
         <div className="destination-image">
-          <img src={destination.image} alt={destination.alt} loading="lazy" />
+          <img src={destination.homeImage} alt={destination.homeAlt} loading="lazy" />
           <span className="destination-number">{String(index + 1).padStart(2, '0')}</span>
         </div>
         <div className="destination-card-copy">
           <span className="destination-state">{destination.state}</span>
           <h3>{destination.name}</h3>
           <p>{destination.description}</p>
-          <span className="destination-detail-link">Explore details <ArrowRight size={15} aria-hidden="true" /></span>
+          <span className="destination-detail-link">View details <ArrowRight size={15} aria-hidden="true" /></span>
         </div>
       </Link>
       <WhatsAppLink className="text-link" message={message}>
@@ -87,7 +77,7 @@ function Hero() {
     <section
       className="hero"
       aria-labelledby="hero-title"
-      aria-label="Featured journeys"
+      aria-label="Transport highlights"
       aria-roledescription="carousel"
     >
       <img
@@ -105,13 +95,13 @@ function Hero() {
         <div className="button-row">
           <WhatsAppLink
             className="button button-gold"
-            message="Hello Skandaholidays, I would like to discuss a travel enquiry."
+            message="Hello Desert Rose Transport, I would like to discuss a passenger transport enquiry."
           >
             Enquire on WhatsApp
           </WhatsAppLink>
-          <Link className="button button-outline" to="/destinations/">Explore destinations <ArrowUpRight size={18} aria-hidden="true" /></Link>
+          <Link className="button button-outline" to="/destinations/">Explore transport options <ArrowUpRight size={18} aria-hidden="true" /></Link>
         </div>
-        <div className="hero-note"><span className="hero-note-line" /><span>Comfort in Every Mile.<br /><strong>Excellence in Every Journey.</strong></span></div>
+        <div className="hero-note"><span className="hero-note-line" /><span>Desert Rose Passengers Transport LLC<br /><strong>Established 2006 · Dubai, UAE</strong></span></div>
       </div>
       <div className="hero-place"><MapPin size={17} aria-hidden="true" /><span>{activeSlide.place}<br /><strong>{activeSlide.region}</strong></span></div>
       <div className="hero-controls" role="group" aria-label="Banner controls">
@@ -136,24 +126,24 @@ function AboutSection() {
     <section id="about" className="about-section section-space">
       <div className="container about-layout">
         <div className="about-visual">
-          <img className="about-image-main" src="/images/kerala.webp" alt="A traditional houseboat on Kerala’s palm-lined backwaters" loading="lazy" />
+          <img className="about-image-main" src="/images/desert-rose-about-main.webp" alt="Driver checking a passenger minibus before departure" loading="lazy" />
           <div className="about-image-inset">
-            <img src="/images/mountains.webp" alt="Green hills in the Western Ghats" loading="lazy" />
-            <span>Kerala · Karnataka · Beyond</span>
+            <img src="/images/desert-rose-about-inset.webp" alt="Interior seating of a passenger coach" loading="lazy" />
+            <span>Dubai · United Arab Emirates</span>
           </div>
-          <div className="about-visual-mark"><Route size={25} strokeWidth={1.4} aria-hidden="true" /><span>Journeys<br />with care</span></div>
+          <div className="about-visual-mark"><Route size={25} strokeWidth={1.4} aria-hidden="true" /><span>Since<br />2006</span></div>
         </div>
         <div className="about-copy">
-          <span className="eyebrow"><i />ABOUT SKANDAHOLIDAYS</span>
-          <h2>Redefining journeys.<br /><em>Elevating experiences.</em></h2>
+          <span className="eyebrow"><i />ABOUT DESERT ROSE</span>
+          <h2>Moving people.<br /><em>Connecting places.</em></h2>
           {business.about.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-          <div className="about-signoff"><span>SKANDAHOLIDAYS</span><strong>{business.tagline}</strong></div>
+          <div className="about-signoff"><span>{business.shortName}</span><strong>{business.tagline}</strong></div>
         </div>
       </div>
-      <div className="container service-pillars" aria-label="Our travel services">
-        <div><BriefcaseBusiness aria-hidden="true" /><span>Corporate travel<br /><strong>management</strong></span></div>
-        <div><CarFront aria-hidden="true" /><span>Executive<br /><strong>transportation</strong></span></div>
-        <div><Route aria-hidden="true" /><span>Bespoke luxury<br /><strong>travel experiences</strong></span></div>
+      <div className="container service-pillars" aria-label="Transport enquiry types">
+        <div><BriefcaseBusiness aria-hidden="true" /><span>Staff<br /><strong>transport enquiries</strong></span></div>
+        <div><CarFront aria-hidden="true" /><span>Group<br /><strong>travel enquiries</strong></span></div>
+        <div><Route aria-hidden="true" /><span>Custom<br /><strong>route enquiries</strong></span></div>
       </div>
     </section>
   )
@@ -165,18 +155,18 @@ function DestinationsSection() {
       <div className="container">
         <div className="section-heading">
           <div>
-            <span className="eyebrow"><i />KERALA &amp; KARNATAKA</span>
-            <h2>Find a place<br /><em>to feel away.</em></h2>
+            <span className="eyebrow"><i />TRANSPORT ENQUIRIES</span>
+            <h2>Tell us where<br /><em>you need to go.</em></h2>
           </div>
           <div className="section-heading-side">
-            <p>Twelve beautiful destinations, with six each in Kerala and Karnataka. Open any card to explore that place in more detail.</p>
-            <Link to="/destinations/" className="text-link">View destinations page <ArrowRight size={17} aria-hidden="true" /></Link>
+            <p>Browse common journey types, then share your route and group size with us.</p>
+            <Link to="/destinations/" className="text-link">View transport options <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
         </div>
         <div className="destinations-grid">
           {destinations.map((destination, index) => <DestinationCard key={destination.id} destination={destination} index={index} />)}
         </div>
-        <div className="destination-footnote"><span>6 destinations in Kerala</span><span className="footnote-dot" /><span>6 destinations in Karnataka</span><Link to="/destinations/">See all twelve <ArrowUpRight size={15} aria-hidden="true" /></Link></div>
+        <div className="destination-footnote"><span>Based in Dubai</span><span className="footnote-dot" /><span>Established 2006</span><Link to="/destinations/">See all options <ArrowUpRight size={15} aria-hidden="true" /></Link></div>
       </div>
     </section>
   )
@@ -188,16 +178,16 @@ function FleetSection() {
       <div className="container">
         <div className="section-heading fleet-heading">
           <div>
-            <span className="eyebrow"><i />EXECUTIVE TRANSPORTATION</span>
-            <h2>The right ride<br /><em>for the road ahead.</em></h2>
+            <span className="eyebrow"><i />GROUP SIZES</span>
+            <h2>Travel plans<br /><em>for your group.</em></h2>
           </div>
           <div className="section-heading-side">
-            <p>Choose from the vehicles in our fleet for private journeys, family travel, group tours and business trips.</p>
+            <p>Tell us how many passengers are travelling. We will discuss suitable options.</p>
           </div>
         </div>
         <div className="fleet-grid">
           {vehicles.map((vehicle, index) => {
-            const message = 'Hello Skandaholidays, I would like to enquire about booking the ' + vehicle.name + '. My trip details are: '
+            const message = `Hello Desert Rose Transport, I would like to enquire about transport for ${vehicle.name.toLowerCase()}. My trip details are: `
             return (
               <article className="vehicle-card" key={vehicle.id}>
                 <div className="vehicle-image">
@@ -205,19 +195,19 @@ function FleetSection() {
                   <span className="vehicle-index">0{index + 1}</span>
                 </div>
                 <div className="vehicle-card-copy">
-                  <span className="vehicle-type">SKANDAHOLIDAYS FLEET</span>
+                  <span className="vehicle-type">PASSENGER TRANSPORT ENQUIRY</span>
                   <h3>{vehicle.name}</h3>
                   <p>{vehicle.description}</p>
                   <ul className="vehicle-features">
                     {vehicle.features.map(feature => <li key={feature}>{feature}</li>)}
                   </ul>
-                  <WhatsAppLink className="text-link" message={message}>Enquire about this vehicle</WhatsAppLink>
+                  <WhatsAppLink className="text-link" message={message}>Ask about transport</WhatsAppLink>
                 </div>
               </article>
             )
           })}
         </div>
-        <p className="fleet-note">Vehicle availability is confirmed after we understand your route and travel dates.</p>
+        <p className="fleet-note">Images are illustrative. Vehicle type and availability are confirmed when you enquire.</p>
       </div>
     </section>
   )
@@ -225,20 +215,20 @@ function FleetSection() {
 
 const travelQuestions = [
   {
-    question: 'Where is Skandaholidays based?',
-    answer: 'We are based in Surabhi Nagar, Payyanur, Kerala, India.',
+    question: 'Where is Desert Rose based?',
+    answer: 'Office 407, Jasem Mohammed Darwish Building, Al Qusais Industrial Area 4, Dubai.',
   },
   {
-    question: 'Which places can I explore?',
-    answer: 'Our destination guide features six places in Kerala and six in Karnataka, including Munnar, Alleppey, Coorg and Hampi. We plan journeys around your interests and dates.',
+    question: 'When was the company established?',
+    answer: 'Desert Rose Passengers Transport LLC was established in 2006.',
   },
   {
-    question: 'What vehicles can I enquire about?',
-    answer: 'Ask us about a Toyota Innova Crysta, Force Traveller, Volkswagen sedan or Force Urbania. Availability depends on your route and travel dates.',
+    question: 'What details should I send?',
+    answer: 'Send your route, date, pickup time and passenger count. We will discuss transport options.',
   },
   {
-    question: 'How do I start planning a trip?',
-    answer: 'Send us your destination, travel dates, number of travellers and vehicle preference on WhatsApp. We will discuss an itinerary and transport options with you.',
+    question: 'How can I contact you?',
+    answer: 'WhatsApp or call +971 50 920 0722. You can also call +971 4 358 4116 or email us.',
   },
 ]
 
@@ -248,12 +238,12 @@ function TravelQuestions() {
       <div className="container">
         <div className="section-heading">
           <div>
-            <span className="eyebrow"><i />TRAVEL QUESTIONS</span>
-            <h2 id="travel-questions-title">Good to know<br /><em>before you go.</em></h2>
+            <span className="eyebrow"><i />QUICK ANSWERS</span>
+            <h2 id="travel-questions-title">Good to know<br /><em>before you enquire.</em></h2>
           </div>
           <div className="section-heading-side">
-            <p>Quick answers about our location, destinations, vehicles and how to enquire.</p>
-            <Link className="text-link" to="/destinations/">Explore destinations <ArrowRight size={16} aria-hidden="true" /></Link>
+            <p>Our location, contact details and the information we need for an enquiry.</p>
+            <Link className="text-link" to="/destinations/">Transport options <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
         </div>
         <div className="travel-questions-grid">
@@ -274,12 +264,12 @@ function ContactSection() {
     <section id="contact" className="contact-section section-space">
       <div className="container contact-panel">
         <div className="contact-copy">
-          <span className="eyebrow"><i />LET’S PLAN YOUR JOURNEY</span>
-          <h2>Where would you<br /><em>like to go?</em></h2>
-          <p>Tell us what you have in mind. We’ll start with your destination, dates and the way you want the journey to feel.</p>
+          <span className="eyebrow"><i />CONTACT DESERT ROSE</span>
+          <h2>Where can we<br /><em>take your group?</em></h2>
+          <p>Send your route, travel date and passenger count for a transport enquiry.</p>
           <WhatsAppLink
             className="button button-gold"
-            message="Hello Skandaholidays, I would like to make a travel enquiry."
+            message="Hello Desert Rose Transport, I would like to make a passenger transport enquiry."
           >
             Start a WhatsApp enquiry
           </WhatsAppLink>
@@ -287,10 +277,14 @@ function ContactSection() {
         <div className="contact-address">
           <span className="contact-icon"><MapPin size={24} aria-hidden="true" /></span>
           <span className="eyebrow">VISIT OR CONTACT US</span>
-          <h3>Skandaholidays</h3>
+          <h3>{business.shortName}</h3>
           <p>{business.address}</p>
           <span className="contact-divider" />
-          <span className="address-caption"><WhatsAppIcon size={17} />For travel enquiries, message us on WhatsApp.</span>
+          <a className="address-caption" href={business.mapUrl} target="_blank" rel="noreferrer noopener"><MapPin size={17} />Find the office on Google Maps</a>
+          <a className="address-caption" href={`tel:${business.mobile}`}>Mobile: +971 50 920 0722</a>
+          <a className="address-caption" href={`tel:${business.landline}`}>Office: +971 4 358 4116</a>
+          <a className="address-caption" href={`mailto:${business.emails[0]}`}>{business.emails[0]}</a>
+          <a className="address-caption" href={`mailto:${business.emails[1]}`}>{business.emails[1]}</a>
         </div>
       </div>
     </section>

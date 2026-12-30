@@ -12,20 +12,20 @@ function setMeta(attribute, key, content) {
 
 export function updateSeo(pathname) {
   const page = getSeoPage(pathname)
-  const url = pageUrl(page)
+  const url = siteOrigin ? pageUrl(page) : `${window.location.origin}${page.path}`
   document.title = page.title
   setMeta('name', 'description', page.description)
   setMeta('property', 'og:type', 'website')
-  setMeta('property', 'og:locale', 'en_IN')
-  setMeta('property', 'og:site_name', 'Skandaholidays')
+  setMeta('property', 'og:locale', 'en_AE')
+  setMeta('property', 'og:site_name', 'Desert Rose Passengers Transport LLC')
   setMeta('property', 'og:title', page.title)
   setMeta('property', 'og:description', page.description)
   setMeta('property', 'og:url', url)
-  setMeta('property', 'og:image', `${siteOrigin}${page.image}`)
+  setMeta('property', 'og:image', `${siteOrigin || window.location.origin}${page.image}`)
   setMeta('name', 'twitter:card', 'summary_large_image')
   setMeta('name', 'twitter:title', page.title)
   setMeta('name', 'twitter:description', page.description)
-  setMeta('name', 'twitter:image', `${siteOrigin}${page.image}`)
+  setMeta('name', 'twitter:image', `${siteOrigin || window.location.origin}${page.image}`)
 
   let canonical = document.querySelector('link[rel="canonical"]')
   if (!canonical) {

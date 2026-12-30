@@ -14,11 +14,11 @@ const navigation = [
   { href: '/#contact', label: 'Contact' },
 ]
 
-function Brand({ footer = false }) {
+function Brand() {
   const logo = '/images/desert-rose-logo-transparent.png'
 
   return (
-    <Link className={footer ? 'brand brand-footer' : 'brand'} to="/" aria-label="Desert Rose Transport home">
+    <Link className="brand" to="/" aria-label="Desert Rose Transport home">
       <img src={logo} alt="Desert Rose Transport logo" />
     </Link>
   )
@@ -87,7 +87,7 @@ export default function Layout() {
       <footer className="site-footer">
         <div className="container footer-main">
           <div className="footer-intro">
-            <Brand footer />
+            <Link className="footer-wordmark" to="/" aria-label="Desert Rose Transport home"><strong>Desert Rose</strong><span>TRANSPORT</span></Link>
             <p>{business.tagline}</p>
             <WhatsAppLink
               className="footer-enquire"

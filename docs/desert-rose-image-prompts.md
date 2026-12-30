@@ -13,6 +13,8 @@ Shared prompt: `Use case: photorealistic-natural. Asset type: unique Desert Rose
 | File under `public/images/` | Primary scene request |
 | --- | --- |
 | `desert-rose-coach.webp` | White passenger coach on a broad Dubai road, skyline behind, coach on the right for hero copy. |
+| `desert-rose-shuttle.webp` | Passenger minibus and shuttle at a modern Dubai building for the second home hero slide. |
+| `desert-rose-road.webp` | White passenger coach on a UAE highway at blue hour for the third home hero slide. |
 | `desert-rose-about-main.webp` | Driver inspecting an unbranded minibus in a Dubai depot at morning light. |
 | `desert-rose-about-inset.webp` | Clean blue-gray passenger coach interior and aisle. |
 | `desert-rose-home-staff.webp` | Staff shuttle arriving at a Dubai office at sunrise. |

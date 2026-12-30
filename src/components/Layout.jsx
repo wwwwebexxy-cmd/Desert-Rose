@@ -87,7 +87,9 @@ export default function Layout() {
       <footer className="site-footer">
         <div className="container footer-main">
           <div className="footer-intro">
-            <Link className="footer-wordmark" to="/" aria-label="Desert Rose Transport home"><strong>Desert Rose</strong><span>TRANSPORT</span></Link>
+            <Link className="footer-logo" to="/" aria-label="Desert Rose Transport home">
+              <img src="/images/desert-rose-logo-transparent.png" alt="" width="2170" height="725" />
+            </Link>
             <p>{business.tagline}</p>
             <WhatsAppLink
               className="footer-enquire"
